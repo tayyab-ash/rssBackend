@@ -1,0 +1,22 @@
+[
+  {
+    "key": "tech",
+    "catName": "Technology",
+    "catImgUrl": "/categories/tech.webp"
+  },
+  {
+    "key": "business",
+    "catName": "Business",
+    "catImgUrl": "/categories/business.jpeg"
+  },
+  {
+    "key": "sports",
+    "catName": "Sports",
+    "catImgUrl": "/categories/sports.jpg"
+  },
+  {
+    "key": "health",
+    "catName": "Health",
+    "catImgUrl": "/categories/health.webp"
+  }
+]

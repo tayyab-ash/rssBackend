@@ -1,8 +1,8 @@
 const mongoose = require('mongoose')
-const mongooseURI = "mongodb://localhost:27017/rssnewsapp"
+const { mongoUri } = require('./config')
 
 const connectToMongo = async()=>{
-    await mongoose.connect(mongooseURI)
+    await mongoose.connect(mongoUri)
     .then(()=>{
         console.log("Connected to mongo successfully.");
     }).catch((error)=>{

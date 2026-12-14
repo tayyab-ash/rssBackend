@@ -5,8 +5,7 @@ const { query, body, validationResult } = require("express-validator");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const fetchuser = require('../middleware/fetchuser')
-
-const JWT_SECRET = "iamagoodboihehe";
+const { jwtSecret } = require('../config')
 
 //Creating a User
 
@@ -53,7 +52,7 @@ router.post(
         },
       };
 
-      const authToken = jwt.sign(data, JWT_SECRET);
+      const authToken = jwt.sign(data, jwtSecret);
       //   console.log(authToken)
       // .then(user => res.json(user))
       // .catch(err => {console.log(err)
@@ -104,7 +103,7 @@ router.post(
         },
       };
 
-      const authToken = jwt.sign(data, JWT_SECRET);
+      const authToken = jwt.sign(data, jwtSecret);
       res.json({success, authToken });
     } catch (error) {
       console.error(error.message);
