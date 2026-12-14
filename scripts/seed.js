@@ -1,32 +1,52 @@
-// Adds the starter sites, categories and folder list.
-// Safe to run again: a collection that already has data is left alone.
+// Adds the starter categories and sites. Safe to run again: existing entries
+// are left as they are and only missing ones are added.
 const mongoose = require("mongoose");
-const { mongoUri } = require("../config");
-const Categories = require("../models/Categories");
-const Sites = require("../models/Siteslist");
-const Folders = require("../models/Folders");
+const connectToMongo = require("../db");
+const Category = require("../models/Category");
+const Site = require("../models/Site");
 const categories = require("../data/categories.json");
 const sites = require("../data/sites.json");
 
-// The frontend adds folders to this exact document until Phase 2 gives
-// every user their own folders.
-const SHARED_FOLDERS_ID = "6677edace72093527ab053b5";
-
-const seed = async (name, Model, doc) => {
-  if (await Model.exists({})) {
-    console.log(`${name}: already has data, skipped`);
-    return;
+// Before Phase 2, the whole catalog was one document holding an array.
+const removeOldFormat = async () => {
+  const db = mongoose.connection.db;
+  for (const [collection, field] of [["categories", "categories"], ["sites", "sites"]]) {
+    const { deletedCount } = await db
+      .collection(collection)
+      .deleteMany({ [field]: { $type: "array" } });
+    if (deletedCount) console.log(`${collection}: removed the old single-document format`);
   }
-  await Model.create(doc);
-  console.log(`${name}: added`);
+  if (await db.collection("folders").countDocuments({ folders: { $type: "array" } })) {
+    console.warn(
+      "folders: an old shared folder document is still there. It has no owner and is ignored."
+    );
+  }
+};
+
+const upsertAll = async (Model, docs, keyField) => {
+  let added = 0;
+  for (const doc of docs) {
+    const result = await Model.updateOne(
+      { [keyField]: doc[keyField] },
+      { $setOnInsert: doc },
+      { upsert: true }
+    );
+    added += result.upsertedCount;
+  }
+  console.log(`${Model.collection.name}: ${added} added, ${docs.length - added} already there`);
 };
 
 const main = async () => {
-  await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 5000 });
+  await connectToMongo();
   try {
-    await seed("categories", Categories, { categories });
-    await seed("sites", Sites, { sites });
-    await seed("folders", Folders, { _id: SHARED_FOLDERS_ID, folders: [] });
+    await removeOldFormat();
+    await Promise.all([Category.init(), Site.init()]);
+    await upsertAll(Category, categories, "key");
+
+    const ids = Object.fromEntries((await Category.find()).map((c) => [c.key, c._id]));
+    const missing = sites.filter((s) => !ids[s.category]).map((s) => s.title);
+    if (missing.length) throw new Error(`Unknown category for: ${missing.join(", ")}`);
+    await upsertAll(Site, sites.map((s) => ({ ...s, category: ids[s.category] })), "feedUrl");
   } finally {
     await mongoose.disconnect();
   }

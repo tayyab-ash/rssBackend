@@ -1,22 +1,26 @@
 [
   {
     "key": "tech",
-    "catName": "Technology",
-    "catImgUrl": "/categories/tech.webp"
+    "name": "Technology",
+    "imageUrl": "/categories/tech.webp",
+    "position": 0
   },
   {
     "key": "business",
-    "catName": "Business",
-    "catImgUrl": "/categories/business.jpeg"
+    "name": "Business",
+    "imageUrl": "/categories/business.jpeg",
+    "position": 1
   },
   {
     "key": "sports",
-    "catName": "Sports",
-    "catImgUrl": "/categories/sports.jpg"
+    "name": "Sports",
+    "imageUrl": "/categories/sports.jpg",
+    "position": 2
   },
   {
     "key": "health",
-    "catName": "Health",
-    "catImgUrl": "/categories/health.webp"
+    "name": "Health",
+    "imageUrl": "/categories/health.webp",
+    "position": 3
   }
 ]

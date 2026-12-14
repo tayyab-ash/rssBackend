@@ -1,338 +1,338 @@
 [
   {
-    "key": "tech",
+    "category": "tech",
     "title": "TechCrunch",
-    "siteLink": "https://techcrunch.com",
-    "siteDesc": "Startup and technology news.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64",
-    "rssLink": "https://techcrunch.com/feed/"
+    "description": "Startup and technology news.",
+    "siteUrl": "https://techcrunch.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64",
+    "feedUrl": "https://techcrunch.com/feed/"
   },
   {
-    "key": "tech",
+    "category": "tech",
     "title": "The Verge",
-    "siteLink": "https://www.theverge.com",
-    "siteDesc": "Technology, science and culture coverage.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.theverge.com&sz=64",
-    "rssLink": "http://www.theverge.com/rss/index.xml"
+    "description": "Technology, science and culture coverage.",
+    "siteUrl": "https://www.theverge.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.theverge.com&sz=64",
+    "feedUrl": "http://www.theverge.com/rss/index.xml"
   },
   {
-    "key": "tech",
+    "category": "tech",
     "title": "LifeHacker",
-    "siteLink": "https://lifehacker.com",
-    "siteDesc": "Tips and how-tos for everyday life and tech.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=lifehacker.com&sz=64",
-    "rssLink": "https://lifehacker.com/feed/rss"
+    "description": "Tips and how-tos for everyday life and tech.",
+    "siteUrl": "https://lifehacker.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=lifehacker.com&sz=64",
+    "feedUrl": "https://lifehacker.com/feed/rss"
   },
   {
-    "key": "tech",
+    "category": "tech",
     "title": "Wired",
-    "siteLink": "https://www.wired.com",
-    "siteDesc": "How technology shapes culture, business and politics.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.wired.com&sz=64",
-    "rssLink": "https://www.wired.com/feed"
+    "description": "How technology shapes culture, business and politics.",
+    "siteUrl": "https://www.wired.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.wired.com&sz=64",
+    "feedUrl": "https://www.wired.com/feed"
   },
   {
-    "key": "tech",
+    "category": "tech",
     "title": "The Official Google Blog",
-    "siteLink": "https://blog.google",
-    "siteDesc": "News and product updates from Google.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=blog.google&sz=64",
-    "rssLink": "http://feeds.feedburner.com/blogspot/gJZg"
+    "description": "News and product updates from Google.",
+    "siteUrl": "https://blog.google",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=blog.google&sz=64",
+    "feedUrl": "http://feeds.feedburner.com/blogspot/gJZg"
   },
   {
-    "key": "tech",
+    "category": "tech",
     "title": "TechRadar - All the latest technology newsTechCrunch",
-    "siteLink": "https://www.techradar.com",
-    "siteDesc": "Tech news, reviews and buying guides.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.techradar.com&sz=64",
-    "rssLink": "https://www.techradar.com/rss"
+    "description": "Tech news, reviews and buying guides.",
+    "siteUrl": "https://www.techradar.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.techradar.com&sz=64",
+    "feedUrl": "https://www.techradar.com/rss"
   },
   {
-    "key": "tech",
+    "category": "tech",
     "title": "CNET",
-    "siteLink": "https://www.cnet.com",
-    "siteDesc": "Product reviews, advice and technology news.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.cnet.com&sz=64",
-    "rssLink": "https://www.cnet.com/rss/all/"
+    "description": "Product reviews, advice and technology news.",
+    "siteUrl": "https://www.cnet.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.cnet.com&sz=64",
+    "feedUrl": "https://www.cnet.com/rss/all/"
   },
   {
-    "key": "tech",
+    "category": "tech",
     "title": "9to5Google",
-    "siteLink": "https://9to5google.com",
-    "siteDesc": "News about Google, Android and Pixel.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=9to5google.com&sz=64",
-    "rssLink": "https://9to5google.com/feed/"
+    "description": "News about Google, Android and Pixel.",
+    "siteUrl": "https://9to5google.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=9to5google.com&sz=64",
+    "feedUrl": "https://9to5google.com/feed/"
   },
   {
-    "key": "business",
+    "category": "business",
     "title": "Entrepreneur",
-    "siteLink": "https://www.entrepreneur.com",
-    "siteDesc": "Advice and stories for business owners.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.entrepreneur.com&sz=64",
-    "rssLink": "https://www.entrepreneur.com/latest.rss"
+    "description": "Advice and stories for business owners.",
+    "siteUrl": "https://www.entrepreneur.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.entrepreneur.com&sz=64",
+    "feedUrl": "https://www.entrepreneur.com/latest.rss"
   },
   {
-    "key": "business",
+    "category": "business",
     "title": "Fast Company",
-    "siteLink": "https://www.fastcompany.com",
-    "siteDesc": "Innovation, leadership and design in business.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.fastcompany.com&sz=64",
-    "rssLink": "https://www.fastcompany.com/latest/rss?truncated=true"
+    "description": "Innovation, leadership and design in business.",
+    "siteUrl": "https://www.fastcompany.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.fastcompany.com&sz=64",
+    "feedUrl": "https://www.fastcompany.com/latest/rss?truncated=true"
   },
   {
-    "key": "business",
+    "category": "business",
     "title": "NYT > Business",
-    "siteLink": "https://www.nytimes.com",
-    "siteDesc": "Business coverage from The New York Times.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.nytimes.com&sz=64",
-    "rssLink": "http://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
+    "description": "Business coverage from The New York Times.",
+    "siteUrl": "https://www.nytimes.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.nytimes.com&sz=64",
+    "feedUrl": "http://rss.nytimes.com/services/xml/rss/nyt/Business.xml"
   },
   {
-    "key": "business",
+    "category": "business",
     "title": "Quartz",
-    "siteLink": "https://qz.com",
-    "siteDesc": "News on the global economy.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=qz.com&sz=64",
-    "rssLink": "https://cms.qz.com/feed/"
+    "description": "News on the global economy.",
+    "siteUrl": "https://qz.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=qz.com&sz=64",
+    "feedUrl": "https://cms.qz.com/feed/"
   },
   {
-    "key": "business",
+    "category": "business",
     "title": "Mashable",
-    "siteLink": "https://mashable.com",
-    "siteDesc": "Technology, digital culture and entertainment.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=mashable.com&sz=64",
-    "rssLink": "http://feeds.mashable.com/Mashable"
+    "description": "Technology, digital culture and entertainment.",
+    "siteUrl": "https://mashable.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=mashable.com&sz=64",
+    "feedUrl": "http://feeds.mashable.com/Mashable"
   },
   {
-    "key": "business",
+    "category": "business",
     "title": "MarketWatch",
-    "siteLink": "https://www.marketwatch.com",
-    "siteDesc": "Stock market and financial news.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.marketwatch.com&sz=64",
-    "rssLink": "http://www.marketwatch.com/rss/topstories"
+    "description": "Stock market and financial news.",
+    "siteUrl": "https://www.marketwatch.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.marketwatch.com&sz=64",
+    "feedUrl": "http://www.marketwatch.com/rss/topstories"
   },
   {
-    "key": "business",
+    "category": "business",
     "title": "Fortune",
-    "siteLink": "https://fortune.com",
-    "siteDesc": "Business news and company rankings.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=fortune.com&sz=64",
-    "rssLink": "http://fortune.com/feed/"
+    "description": "Business news and company rankings.",
+    "siteUrl": "https://fortune.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=fortune.com&sz=64",
+    "feedUrl": "http://fortune.com/feed/"
   },
   {
-    "key": "business",
+    "category": "business",
     "title": "HBR",
-    "siteLink": "https://hbr.org",
-    "siteDesc": "Management ideas from Harvard Business Review.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=hbr.org&sz=64",
-    "rssLink": "http://feeds.harvardbusiness.org/harvardbusiness/"
+    "description": "Management ideas from Harvard Business Review.",
+    "siteUrl": "https://hbr.org",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=hbr.org&sz=64",
+    "feedUrl": "http://feeds.harvardbusiness.org/harvardbusiness/"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "ESPN",
-    "siteLink": "https://www.espn.com",
-    "siteDesc": "Sports news, scores and analysis.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.espn.com&sz=64",
-    "rssLink": "https://www.espn.com/espn/rss/news"
+    "description": "Sports news, scores and analysis.",
+    "siteUrl": "https://www.espn.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.espn.com&sz=64",
+    "feedUrl": "https://www.espn.com/espn/rss/news"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "BBC Sport",
-    "siteLink": "https://www.bbc.com",
-    "siteDesc": "Sports coverage from the BBC.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.bbc.com&sz=64",
-    "rssLink": "http://feeds.bbci.co.uk/sport/rss.xml"
+    "description": "Sports coverage from the BBC.",
+    "siteUrl": "https://www.bbc.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.bbc.com&sz=64",
+    "feedUrl": "http://feeds.bbci.co.uk/sport/rss.xml"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "Sky Sports",
-    "siteLink": "https://www.skysports.com",
-    "siteDesc": "Sports news from Sky.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.skysports.com&sz=64",
-    "rssLink": "https://www.skysports.com/rss/12040"
+    "description": "Sports news from Sky.",
+    "siteUrl": "https://www.skysports.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.skysports.com&sz=64",
+    "feedUrl": "https://www.skysports.com/rss/12040"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "Deadspin",
-    "siteLink": "https://deadspin.com",
-    "siteDesc": "Sports news and commentary.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=deadspin.com&sz=64",
-    "rssLink": "https://deadspin.com/rss"
+    "description": "Sports news and commentary.",
+    "siteUrl": "https://deadspin.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=deadspin.com&sz=64",
+    "feedUrl": "https://deadspin.com/rss"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "FOX Sports",
-    "siteLink": "https://www.foxsports.com",
-    "siteDesc": "Sports news and analysis from FOX.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.foxsports.com&sz=64",
-    "rssLink": "https://www.foxsports.com/content/feed?contentType=1&category=sports"
+    "description": "Sports news and analysis from FOX.",
+    "siteUrl": "https://www.foxsports.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.foxsports.com&sz=64",
+    "feedUrl": "https://www.foxsports.com/content/feed?contentType=1&category=sports"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "90min",
-    "siteLink": "https://www.90min.com",
-    "siteDesc": "Football news, transfers and opinion.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.90min.com&sz=64",
-    "rssLink": "https://90min.com/posts.rss"
+    "description": "Football news, transfers and opinion.",
+    "siteUrl": "https://www.90min.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.90min.com&sz=64",
+    "feedUrl": "https://90min.com/posts.rss"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "Yahoo Sports",
-    "siteLink": "https://sports.yahoo.com",
-    "siteDesc": "Sports news, scores and fantasy.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=sports.yahoo.com&sz=64",
-    "rssLink": "https://sports.yahoo.com/rss/"
+    "description": "Sports news, scores and fantasy.",
+    "siteUrl": "https://sports.yahoo.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=sports.yahoo.com&sz=64",
+    "feedUrl": "https://sports.yahoo.com/rss/"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "ESPN Cricinfo",
-    "siteLink": "https://www.espncricinfo.com",
-    "siteDesc": "Cricket news, scores and analysis.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.espncricinfo.com&sz=64",
-    "rssLink": "http://www.espncricinfo.com/rss/content/story/feeds/0.xml"
+    "description": "Cricket news, scores and analysis.",
+    "siteUrl": "https://www.espncricinfo.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.espncricinfo.com&sz=64",
+    "feedUrl": "http://www.espncricinfo.com/rss/content/story/feeds/0.xml"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "Sports 360",
-    "siteLink": "https://sport360.com",
-    "siteDesc": "Sports news from the Middle East and beyond.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=sport360.com&sz=64",
-    "rssLink": "https://sport360.com/feed"
+    "description": "Sports news from the Middle East and beyond.",
+    "siteUrl": "https://sport360.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=sport360.com&sz=64",
+    "feedUrl": "https://sport360.com/feed"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "Sports Illustrated",
-    "siteLink": "https://www.si.com",
-    "siteDesc": "Sports reporting and features.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.si.com&sz=64",
-    "rssLink": "https://www.si.com/rss/si_topstories.rss"
+    "description": "Sports reporting and features.",
+    "siteUrl": "https://www.si.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.si.com&sz=64",
+    "feedUrl": "https://www.si.com/rss/si_topstories.rss"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "Bleacher Report",
-    "siteLink": "https://bleacherreport.com",
-    "siteDesc": "Sports news and highlights.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=bleacherreport.com&sz=64",
-    "rssLink": "https://bleacherreport.com/articles/feed?tag_id=7"
+    "description": "Sports news and highlights.",
+    "siteUrl": "https://bleacherreport.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=bleacherreport.com&sz=64",
+    "feedUrl": "https://bleacherreport.com/articles/feed?tag_id=7"
   },
   {
-    "key": "sports",
+    "category": "sports",
     "title": "CBS Sports",
-    "siteLink": "https://www.cbssports.com",
-    "siteDesc": "Sports headlines from CBS.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.cbssports.com&sz=64",
-    "rssLink": "https://www.cbssports.com/rss/headlines/"
+    "description": "Sports headlines from CBS.",
+    "siteUrl": "https://www.cbssports.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.cbssports.com&sz=64",
+    "feedUrl": "https://www.cbssports.com/rss/headlines/"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "WebMD",
-    "siteLink": "https://www.webmd.com",
-    "siteDesc": "Health information and news.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.webmd.com&sz=64",
-    "rssLink": "https://rssfeeds.webmd.com/rss/rss.aspx?RSSSource=RSS_PUBLIC"
+    "description": "Health information and news.",
+    "siteUrl": "https://www.webmd.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.webmd.com&sz=64",
+    "feedUrl": "https://rssfeeds.webmd.com/rss/rss.aspx?RSSSource=RSS_PUBLIC"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "Mayo Clinic",
-    "siteLink": "https://www.mayoclinic.org",
-    "siteDesc": "Health guidance from Mayo Clinic.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.mayoclinic.org&sz=64",
-    "rssLink": "https://www.mayoclinic.org/rss-feeds/General-information.rss"
+    "description": "Health guidance from Mayo Clinic.",
+    "siteUrl": "https://www.mayoclinic.org",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.mayoclinic.org&sz=64",
+    "feedUrl": "https://www.mayoclinic.org/rss-feeds/General-information.rss"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "Harvard Health",
-    "siteLink": "https://www.health.harvard.edu",
-    "siteDesc": "Health advice from Harvard Medical School.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.health.harvard.edu&sz=64",
-    "rssLink": "https://www.health.harvard.edu/feed/rss.xml"
+    "description": "Health advice from Harvard Medical School.",
+    "siteUrl": "https://www.health.harvard.edu",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.health.harvard.edu&sz=64",
+    "feedUrl": "https://www.health.harvard.edu/feed/rss.xml"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "Healthline",
-    "siteLink": "https://www.healthline.com",
-    "siteDesc": "Health and wellness news.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.healthline.com&sz=64",
-    "rssLink": "https://www.healthline.com/rss/news"
+    "description": "Health and wellness news.",
+    "siteUrl": "https://www.healthline.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.healthline.com&sz=64",
+    "feedUrl": "https://www.healthline.com/rss/news"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "CDC Newsroom",
-    "siteLink": "https://www.cdc.gov",
-    "siteDesc": "Releases from the US Centers for Disease Control and Prevention.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.cdc.gov&sz=64",
-    "rssLink": "https://www.cdc.gov/media/releases/2021/newitems.xml"
+    "description": "Releases from the US Centers for Disease Control and Prevention.",
+    "siteUrl": "https://www.cdc.gov",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.cdc.gov&sz=64",
+    "feedUrl": "https://www.cdc.gov/media/releases/2021/newitems.xml"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "MedlinePlus Health News",
-    "siteLink": "https://medlineplus.gov",
-    "siteDesc": "Health news from the US National Library of Medicine.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=medlineplus.gov&sz=64",
-    "rssLink": "https://medlineplus.gov/xml/medlineplus_healthnews.xml"
+    "description": "Health news from the US National Library of Medicine.",
+    "siteUrl": "https://medlineplus.gov",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=medlineplus.gov&sz=64",
+    "feedUrl": "https://medlineplus.gov/xml/medlineplus_healthnews.xml"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "NIH News in Health",
-    "siteLink": "https://newsinhealth.nih.gov",
-    "siteDesc": "Monthly health news from the US National Institutes of Health.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=newsinhealth.nih.gov&sz=64",
-    "rssLink": "https://newsinhealth.nih.gov/rss/newsinhealth.xml"
+    "description": "Monthly health news from the US National Institutes of Health.",
+    "siteUrl": "https://newsinhealth.nih.gov",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=newsinhealth.nih.gov&sz=64",
+    "feedUrl": "https://newsinhealth.nih.gov/rss/newsinhealth.xml"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "Everyday Health",
-    "siteLink": "https://www.everydayhealth.com",
-    "siteDesc": "Health conditions and wellbeing.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.everydayhealth.com&sz=64",
-    "rssLink": "https://www.everydayhealth.com/rss/conditions/"
+    "description": "Health conditions and wellbeing.",
+    "siteUrl": "https://www.everydayhealth.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.everydayhealth.com&sz=64",
+    "feedUrl": "https://www.everydayhealth.com/rss/conditions/"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "Health News from Medical News Today",
-    "siteLink": "https://www.medicalnewstoday.com",
-    "siteDesc": "Medical research and health news.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.medicalnewstoday.com&sz=64",
-    "rssLink": "https://rss.medicalnewstoday.com/health_feeds/all.xml"
+    "description": "Medical research and health news.",
+    "siteUrl": "https://www.medicalnewstoday.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.medicalnewstoday.com&sz=64",
+    "feedUrl": "https://rss.medicalnewstoday.com/health_feeds/all.xml"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "ScienceDaily - Health & Medicine",
-    "siteLink": "https://www.sciencedaily.com",
-    "siteDesc": "Summaries of new health and medicine research.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.sciencedaily.com&sz=64",
-    "rssLink": "https://www.sciencedaily.com/rss/health_medicine.xml"
+    "description": "Summaries of new health and medicine research.",
+    "siteUrl": "https://www.sciencedaily.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.sciencedaily.com&sz=64",
+    "feedUrl": "https://www.sciencedaily.com/rss/health_medicine.xml"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "Reuters Health News",
-    "siteLink": "https://www.reuters.com",
-    "siteDesc": "Health news from Reuters.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.reuters.com&sz=64",
-    "rssLink": "https://feeds.reuters.com/reuters/healthNews"
+    "description": "Health news from Reuters.",
+    "siteUrl": "https://www.reuters.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.reuters.com&sz=64",
+    "feedUrl": "https://feeds.reuters.com/reuters/healthNews"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "NPR Health",
-    "siteLink": "https://www.npr.org",
-    "siteDesc": "Health reporting from NPR.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.npr.org&sz=64",
-    "rssLink": "https://www.npr.org/rss/rss.php?id=1027"
+    "description": "Health reporting from NPR.",
+    "siteUrl": "https://www.npr.org",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.npr.org&sz=64",
+    "feedUrl": "https://www.npr.org/rss/rss.php?id=1027"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "The Guardian - Health",
-    "siteLink": "https://www.theguardian.com",
-    "siteDesc": "Health coverage from The Guardian.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.theguardian.com&sz=64",
-    "rssLink": "https://www.theguardian.com/society/health/rss"
+    "description": "Health coverage from The Guardian.",
+    "siteUrl": "https://www.theguardian.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.theguardian.com&sz=64",
+    "feedUrl": "https://www.theguardian.com/society/health/rss"
   },
   {
-    "key": "health",
+    "category": "health",
     "title": "CNN Health",
-    "siteLink": "https://www.cnn.com",
-    "siteDesc": "Health news from CNN.",
-    "iconLink": "https://www.google.com/s2/favicons?domain=www.cnn.com&sz=64",
-    "rssLink": "http://rss.cnn.com/rss/cnn_health.rss"
+    "description": "Health news from CNN.",
+    "siteUrl": "https://www.cnn.com",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=www.cnn.com&sz=64",
+    "feedUrl": "http://rss.cnn.com/rss/cnn_health.rss"
   }
 ]

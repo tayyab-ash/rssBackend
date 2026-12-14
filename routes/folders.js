@@ -1,117 +1,103 @@
 const express = require("express");
+const Folder = require("../models/Folder");
+const Site = require("../models/Site");
+const Subscription = require("../models/Subscription");
+const { requireAuth } = require("../middleware/auth");
+const { validate, objectId, z } = require("../middleware/validate");
+const { conflict, notFound } = require("../lib/httpError");
+
 const router = express.Router();
-const Folders = require("../models/Folders");
-const { query, body, validationResult, param } = require("express-validator");
-const Items = require("../models/Items");
+router.use(requireAuth);
 
-//Create a Folder
-router.post(
-  "/createfolder",
-  [
-    // body("folders", "Folders should be an array").isArray(),
-    body(
-      "folders.*.name",
-      "Each folder must have a name with at least 3 characters"
-    ).isLength({ min: 3 }),
-  ],
+const folderName = z.string().trim().min(1, "Required.").max(50, "At most 50 characters.");
+const folderParams = z.object({ id: objectId });
 
-  async (req, res) => {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      return res.status(400).json({ errors: errors.array() });
-    }
+// Only finds folders that belong to the logged-in user. Someone else's
+// folder looks the same as a missing one.
+const findOwnFolder = async (req) => {
+  const folder = await Folder.findOne({ _id: req.valid.params.id, owner: req.user._id });
+  if (!folder) throw notFound("No such folder.");
+  return folder;
+};
 
-    try {
-      const folders = req.body.folders.map((item) => ({
-        name: item.name,
-      }));
+const nameTaken = () => conflict("You already have a folder with this name.");
 
-      const newFolder = new Folders({ folders });
-      const savedFolder = await newFolder.save();
-      res.json(savedFolder);
-    } catch (error) {
-      console.error(error.message);
-      res.status(500).send("Some error occured");
-    }
-  }
-);
+// Every folder of the user, each with the sites followed in it.
+router.get("/", async (req, res) => {
+  const [folders, subscriptions] = await Promise.all([
+    Folder.find({ owner: req.user._id }).sort({ createdAt: 1 }),
+    Subscription.find({ owner: req.user._id }).sort({ createdAt: 1 }).populate("site"),
+  ]);
+  res.json({
+    folders: folders.map((folder) => ({
+      ...folder.toJSON(),
+      sites: subscriptions
+        .filter((s) => s.site && s.folder.equals(folder._id))
+        .map((s) => s.site),
+    })),
+  });
+});
 
-
-//Get folders
-router.get("/getfolders", async (req, res) => {
+router.post("/", validate({ body: z.object({ name: folderName }) }), async (req, res) => {
   try {
-    const folders = await Folders.find().populate("folders.items");
-    res.json(folders);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
+    const folder = await Folder.create({ owner: req.user._id, name: req.valid.body.name });
+    res.status(201).json({ folder: { ...folder.toJSON(), sites: [] } });
+  } catch (error) {
+    throw error.code === 11000 ? nameTaken() : error;
   }
 });
 
-
-//Update Folders
-router.put(
-    "/addfolders/:folderId",
-    [
-      body("folders", "Folders should be an array").isArray(),
-      body("folders.*.name", "Each folder must have a name with at least 3 characters").isLength({ min: 3 }),
-    ],
-    async (req, res) => {
-      const errors = validationResult(req);
-      if (!errors.isEmpty()) {
-        return res.status(400).json({ errors: errors.array() });
-      }
-  
-      const { folderId } = req.params;
-      const { folders } = req.body;
-  
-      try {
-        const updatedFolder = await Folders.findByIdAndUpdate(
-          folderId,
-          { $push: { folders: { $each: folders } } },
-          { new: true }
-        );
-  
-        if (!updatedFolder) {
-          return res.status(404).json({ message: "Folder not found" });
-        }
-
-        res.json(updatedFolder);
-      } catch (error) {
-        console.error(error.message);
-        res.status(500).send("Some error occurred");
-      }
-    }
-  );
-
-
-  //Delete Folder
-  // Delete a Folder
-router.delete(
-  "/deletefolder/:folderId",
-  param("folderId", "Invalid folder ID").isMongoId(),
+router.patch(
+  "/:id",
+  validate({ params: folderParams, body: z.object({ name: folderName }) }),
   async (req, res) => {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      return res.status(400).json({ errors: errors.array() });
-    }
-
-    const { folderId } = req.params;
-
+    const folder = await findOwnFolder(req);
+    folder.name = req.valid.body.name;
     try {
-      const deletedFolder = await Folders.findByIdAndDelete(folderId);
-
-      if (!deletedFolder) {
-        console.log(`Folder with ID ${folderId} not found`);
-        return res.status(404).json({ message: "Folder not found" });
-      }
-
-      res.json({ message: "Folder deleted successfully" });
+      await folder.save();
     } catch (error) {
-      console.error(error.message);
-      res.status(500).send("Some error occurred");
+      throw error.code === 11000 ? nameTaken() : error;
     }
+    res.json({ folder });
   }
 );
 
+// Deleting a folder also unfollows the sites in it.
+router.delete("/:id", validate({ params: folderParams }), async (req, res) => {
+  const folder = await findOwnFolder(req);
+  await Subscription.deleteMany({ folder: folder._id });
+  await folder.deleteOne();
+  res.status(204).end();
+});
+
+router.post(
+  "/:id/sites",
+  validate({ params: folderParams, body: z.object({ siteId: objectId }) }),
+  async (req, res) => {
+    const folder = await findOwnFolder(req);
+    const site = await Site.findById(req.valid.body.siteId);
+    if (!site) throw notFound("No such site.");
+    try {
+      await Subscription.create({ owner: req.user._id, folder: folder._id, site: site._id });
+    } catch (error) {
+      throw error.code === 11000 ? conflict("You already follow this site in this folder.") : error;
+    }
+    res.status(201).json({ site });
+  }
+);
+
+router.delete(
+  "/:id/sites/:siteId",
+  validate({ params: z.object({ id: objectId, siteId: objectId }) }),
+  async (req, res) => {
+    const folder = await findOwnFolder(req);
+    const removed = await Subscription.findOneAndDelete({
+      folder: folder._id,
+      site: req.valid.params.siteId,
+    });
+    if (!removed) throw notFound("You do not follow this site in this folder.");
+    res.status(204).end();
+  }
+);
 
 module.exports = router;

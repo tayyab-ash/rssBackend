@@ -1,14 +1,17 @@
-const mongoose = require('mongoose')
-const { mongoUri } = require('./config')
+const mongoose = require("mongoose");
+const { mongoUri } = require("./config");
 
-const connectToMongo = async()=>{
-    await mongoose.connect(mongoUri)
-    .then(()=>{
-        console.log("Connected to mongo successfully.");
-    }).catch((error)=>{
-        console.error(error);
-    })
-    
-}
+// API responses use "id" instead of "_id" and leave out "__v".
+mongoose.set("toJSON", {
+  virtuals: true,
+  versionKey: false,
+  transform: (doc, ret) => {
+    delete ret._id;
+    return ret;
+  },
+});
 
-module.exports = connectToMongo
+const connectToMongo = () =>
+  mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 5000 });
+
+module.exports = connectToMongo;

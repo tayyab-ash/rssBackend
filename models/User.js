@@ -1,30 +1,25 @@
-const mongoose = require('mongoose')
+const mongoose = require("mongoose");
 const { Schema } = mongoose;
 
-const UserSchema = new Schema({
-  fname: {
-    type: String,
-    require: true
+const UserSchema = new Schema(
+  {
+    firstName: { type: String, required: true, trim: true },
+    lastName: { type: String, required: true, trim: true },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    passwordHash: { type: String, required: true },
+    role: { type: String, enum: ["user", "admin"], default: "user" },
   },
-  lname:{
-    type: String,
-    require: true
+  { timestamps: true }
+);
+
+UserSchema.set("toJSON", {
+  virtuals: true,
+  versionKey: false,
+  transform: (doc, ret) => {
+    delete ret._id;
+    delete ret.passwordHash;
+    return ret;
   },
-  email: {
-    type: String,
-    require: true,
-    unique: true
-  },
-  password: {
-    type: String,
-    require: true
-  },
-  date: {
-    type: Date,
-    default: Date.now
-  }
 });
 
-const User = mongoose.model('user', UserSchema);
-// User.createIndexes();
-module.exports = User
+module.exports = mongoose.model("User", UserSchema);
