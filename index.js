@@ -1,6 +1,7 @@
 const { port } = require("./config");
 const connectToMongo = require("./db");
 const createApp = require("./app");
+const { startFeedSchedule } = require("./lib/feeds/schedule");
 
 const start = async () => {
   try {
@@ -14,6 +15,7 @@ const start = async () => {
   createApp().listen(port, () => {
     console.log(`ZenFeed API listening on http://localhost:${port}`);
   });
+  startFeedSchedule();
 };
 
 start();

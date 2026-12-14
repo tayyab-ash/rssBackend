@@ -1,0 +1,57 @@
+[
+  {
+    "title": "FOX Sports",
+    "feedUrl": "https://www.foxsports.com/content/feed?contentType=1&category=sports"
+  },
+  {
+    "title": "Sports Illustrated",
+    "feedUrl": "https://www.si.com/rss/si_topstories.rss"
+  },
+  {
+    "title": "Bleacher Report",
+    "feedUrl": "https://bleacherreport.com/articles/feed?tag_id=7"
+  },
+  {
+    "title": "WebMD",
+    "feedUrl": "https://rssfeeds.webmd.com/rss/rss.aspx?RSSSource=RSS_PUBLIC"
+  },
+  {
+    "title": "Harvard Health",
+    "feedUrl": "https://www.health.harvard.edu/feed/rss.xml"
+  },
+  {
+    "title": "Healthline",
+    "feedUrl": "https://www.healthline.com/rss/news"
+  },
+  {
+    "title": "MedlinePlus Health News",
+    "feedUrl": "https://medlineplus.gov/xml/medlineplus_healthnews.xml"
+  },
+  {
+    "title": "NIH News in Health",
+    "feedUrl": "https://newsinhealth.nih.gov/rss/newsinhealth.xml"
+  },
+  {
+    "title": "Everyday Health",
+    "feedUrl": "https://www.everydayhealth.com/rss/conditions/"
+  },
+  {
+    "title": "Health News from Medical News Today",
+    "feedUrl": "https://rss.medicalnewstoday.com/health_feeds/all.xml"
+  },
+  {
+    "title": "Reuters Health News",
+    "feedUrl": "https://feeds.reuters.com/reuters/healthNews"
+  },
+  {
+    "title": "90min",
+    "feedUrl": "https://www.90min.com/posts.rss",
+    "previousFeedUrls": [
+      "https://90min.com/posts.rss"
+    ]
+  },
+  {
+    "title": "CNN Health",
+    "feedUrl": "http://rss.cnn.com/rss/cnn_health.rss"
+  }
+]

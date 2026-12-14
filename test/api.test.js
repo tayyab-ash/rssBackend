@@ -3,16 +3,11 @@
 const { test, before, after, describe } = require("node:test");
 const assert = require("node:assert/strict");
 
-process.env.MONGODB_URI =
-  process.env.TEST_MONGODB_URI || `mongodb://localhost:27017/zenfeed_test_${process.pid}`;
-process.env.JWT_SECRET = "test-secret-that-is-long-enough-1234567890";
-process.env.JWT_EXPIRES_IN = "1h";
-process.env.CORS_ORIGINS = "http://localhost:3001";
+const { startDb, stopDb } = require("./helpers");
 
 const mongoose = require("mongoose");
 const jwt = require("jsonwebtoken");
 const request = require("supertest");
-const connectToMongo = require("../db");
 const createApp = require("../app");
 const User = require("../models/User");
 const Category = require("../models/Category");
@@ -34,8 +29,7 @@ const signup = async (email, extra = {}) => {
 };
 
 before(async () => {
-  await connectToMongo();
-  await Promise.all([User, Category, Site, Folder, Subscription].map((m) => m.init()));
+  await startDb();
   const category = await Category.create({ key: "tech", name: "Technology", imageUrl: "/x.webp" });
   site = await Site.create({
     category: category._id,
@@ -46,10 +40,7 @@ before(async () => {
   });
 });
 
-after(async () => {
-  await mongoose.connection.dropDatabase();
-  await mongoose.disconnect();
-});
+after(stopDb);
 
 describe("accounts", () => {
   test("signup returns a token that works, and never the password", async () => {

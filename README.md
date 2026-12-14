@@ -1,6 +1,6 @@
 # ZenFeed backend
 
-Express API for ZenFeed, with data in MongoDB. The frontend is in [rssnewsapp](https://github.com/tayyab-ash/rssnewsapp) and the feed fetcher in [rssScrapper](https://github.com/tayyab-ash/rssScrapper).
+Express API for ZenFeed, with data in MongoDB. It also reads the news feeds. The frontend is in [rssnewsapp](https://github.com/tayyab-ash/rssnewsapp).
 
 ## Setup
 
@@ -18,7 +18,9 @@ npm run seed
 npm run dev
 ```
 
-The API runs on http://localhost:3000. `npm run seed` only adds what is missing, so it is safe to run again.
+The API runs on http://localhost:3000. It reads every feed when it starts and every `FETCH_INTERVAL_MINUTES` (30) after that, and deletes articles older than `ARTICLE_RETENTION_DAYS` (30).
+
+`npm run seed` only adds what is missing, so it is safe to run again. It also moves sites whose feed address changed (people following them keep following) and removes the ones listed in `data/retired-sites.json`.
 
 To add or edit sites and categories, create an account, then make it an admin:
 
@@ -30,8 +32,9 @@ npm run make-admin -- you@example.com
 
 - `npm run dev`: start, restarting on file changes
 - `npm start`: start
-- `npm test`: API tests (needs MongoDB; uses a throwaway database)
+- `npm test`: API and feed tests (needs MongoDB; uses a throwaway database and a local test feed server)
 - `npm run seed`: add starter categories and sites
+- `npm run fetch`: read every feed once and show the results; `npm run fetch -- Wired` reads only matching sites
 - `npm run make-admin -- <email>`: give an account admin rights
 
 ## API
@@ -48,14 +51,16 @@ Send JSON. Endpoints marked 🔒 need `Authorization: Bearer <token>`; 🛡️ a
 | GET | `/api/sites?category=<key>` | Sites, optionally in one category |
 | POST | `/api/sites` 🛡️ | Add a site: `category` (ID), `title`, `description`, `siteUrl`, `iconUrl`, `feedUrl` |
 | PATCH | `/api/sites/:id` 🛡️ | Change any of those fields |
-| DELETE | `/api/sites/:id` 🛡️ | Remove a site, and every follow of it |
+| DELETE | `/api/sites/:id` 🛡️ | Remove a site, its articles and every follow of it |
+| GET | `/api/sites/status` 🛡️ | Feed health: last read, last error, failures, article count, and `stale` when nothing was published for 30 days |
+| POST | `/api/sites/:id/fetch` 🛡️ | Read one site's feed now |
 | GET | `/api/folders` 🔒 | Your folders, each with the sites followed in it |
 | POST | `/api/folders` 🔒 | Create a folder: `name` |
 | PATCH | `/api/folders/:id` 🔒 | Rename: `name` |
 | DELETE | `/api/folders/:id` 🔒 | Delete a folder and unfollow its sites |
 | POST | `/api/folders/:id/sites` 🔒 | Follow a site in this folder: `siteId` |
 | DELETE | `/api/folders/:id/sites/:siteId` 🔒 | Unfollow |
-| GET | `/api/feed/fetchrss` | All stored articles (temporary; replaced in Phase 3) |
+| GET | `/api/articles` | Newest articles first, 20 per page. Add one of `site=<id>`, `folder=<id>` 🔒 or `following=true` 🔒. Optional `limit` (up to 50) and `cursor`. Returns `{ articles, nextCursor }`; pass `nextCursor` back as `cursor` for the next page, until it is `null` |
 
 Errors always have this shape, with `details` listing field problems when there are any:
 

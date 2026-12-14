@@ -2,6 +2,9 @@ const express = require("express");
 const Category = require("../models/Category");
 const Site = require("../models/Site");
 const Subscription = require("../models/Subscription");
+const Article = require("../models/Article");
+const { fetchSite } = require("../lib/feeds/fetch");
+const { feeds } = require("../config");
 const { requireAuth, requireAdmin } = require("../middleware/auth");
 const { validate, objectId, webUrl, z } = require("../middleware/validate");
 const { badRequest, notFound } = require("../lib/httpError");
@@ -22,6 +25,38 @@ router.get(
     res.json({ sites });
   }
 );
+
+const isStale = (stored) =>
+  !stored || Date.now() - stored.newest.getTime() > feeds.retentionDays * 86400000;
+
+// Feed health for every site: when it was last read, and the last problem.
+router.get("/status", requireAuth, requireAdmin, async (req, res) => {
+  const [sites, counts] = await Promise.all([
+    Site.find().sort({ title: 1 }),
+    Article.aggregate([{ $group: { _id: "$site", count: { $sum: 1 }, newest: { $max: "$publishedAt" } } }]),
+  ]);
+  const bySite = new Map(counts.map((c) => [String(c._id), c]));
+  res.json({
+    sites: sites.map((site) => {
+      const status = site.fetchStatus || {};
+      const stored = bySite.get(String(site._id));
+      return {
+        id: site.id,
+        title: site.title,
+        feedUrl: site.feedUrl,
+        healthy: !status.failures && !isStale(stored),
+        // Answers, but has published nothing for as long as articles are kept.
+        stale: isStale(stored),
+        failures: status.failures || 0,
+        lastError: status.lastError || null,
+        lastAttemptAt: status.lastAttemptAt || null,
+        lastSuccessAt: status.lastSuccessAt || null,
+        articles: stored ? stored.count : 0,
+        newestArticleAt: stored ? stored.newest : null,
+      };
+    }),
+  });
+});
 
 const siteFields = {
   category: objectId,
@@ -68,6 +103,19 @@ router.patch(
   }
 );
 
+// Reads one site's feed now, for example right after adding it.
+router.post(
+  "/:id/fetch",
+  requireAuth,
+  requireAdmin,
+  validate({ params: z.object({ id: objectId }) }),
+  async (req, res) => {
+    const site = await Site.findById(req.valid.params.id);
+    if (!site) throw notFound("No such site.");
+    res.json({ result: await fetchSite(site) });
+  }
+);
+
 router.delete(
   "/:id",
   requireAuth,
@@ -76,7 +124,10 @@ router.delete(
   async (req, res) => {
     const site = await Site.findByIdAndDelete(req.valid.params.id);
     if (!site) throw notFound("No such site.");
-    await Subscription.deleteMany({ site: site._id });
+    await Promise.all([
+      Subscription.deleteMany({ site: site._id }),
+      Article.deleteMany({ site: site._id }),
+    ]);
     res.status(204).end();
   }
 );

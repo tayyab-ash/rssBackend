@@ -25,7 +25,12 @@ const requireAuth = async (req, res, next) => {
   next();
 };
 
+// Like requireAuth, but lets requests without a token through as guests.
+// A token that is present but invalid is still refused.
+const optionalAuth = (req, res, next) =>
+  req.get("authorization") ? requireAuth(req, res, next) : next();
+
 const requireAdmin = (req, res, next) =>
   req.user.role === "admin" ? next() : next(forbidden());
 
-module.exports = { requireAuth, requireAdmin };
+module.exports = { requireAuth, optionalAuth, requireAdmin };

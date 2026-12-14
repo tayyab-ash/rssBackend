@@ -30,7 +30,7 @@ const createApp = () => {
   app.use("/api/categories", require("./routes/categories"));
   app.use("/api/sites", require("./routes/sites"));
   app.use("/api/folders", require("./routes/folders"));
-  app.use("/api/feed", require("./routes/feed"));
+  app.use("/api/articles", require("./routes/articles"));
 
   app.use(notFound);
   app.use(errorHandler);
