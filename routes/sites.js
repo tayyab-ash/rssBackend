@@ -3,6 +3,7 @@ const Category = require("../models/Category");
 const Site = require("../models/Site");
 const Article = require("../models/Article");
 const deleteSiteData = require("../lib/deleteSiteData");
+const searchFilter = require("../lib/searchFilter");
 const { fetchSite } = require("../lib/feeds/fetch");
 const { feeds } = require("../config");
 const { requireAuth, requireAdmin } = require("../middleware/auth");
@@ -27,9 +28,7 @@ router.get(
       filter.category = category._id;
     }
     if (req.valid.query.search) {
-      const escaped = req.valid.query.search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const match = new RegExp(escaped, "i");
-      filter.$or = [{ title: match }, { description: match }];
+      Object.assign(filter, searchFilter(req.valid.query.search, ["title", "description"]));
     }
     const sites = await Site.find(filter).sort({ title: 1 });
     res.json({ sites });

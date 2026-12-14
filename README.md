@@ -63,7 +63,7 @@ Send JSON. Endpoints marked 🔒 need `Authorization: Bearer <token>`; 🛡️ a
 | DELETE | `/api/folders/:id` 🔒 | Delete a folder and unfollow its sites |
 | POST | `/api/folders/:id/sites` 🔒 | Follow a site in this folder: `siteId` |
 | DELETE | `/api/folders/:id/sites/:siteId` 🔒 | Unfollow |
-| GET | `/api/articles` | Newest articles first, 20 per page. Add one of `site=<id>`, `folder=<id>` 🔒 or `following=true` 🔒. Optional `hours` (only the last n hours), `limit` (up to 50) and `cursor`. With a login, each article has `pinned` and `readLater`. Returns `{ articles, nextCursor }`; pass `nextCursor` back as `cursor` for the next page, until it is `null` |
+| GET | `/api/articles` | Newest articles first, 20 per page. Add one of `site=<id>`, `folder=<id>` 🔒 or `following=true` 🔒. Optional `search=<text>` (every word must be in the title or description), `hours` (only the last n hours), `limit` (up to 50) and `cursor`. With a login, each article has `pinned` and `readLater`. Returns `{ articles, nextCursor }`; pass `nextCursor` back as `cursor` for the next page, until it is `null` |
 | GET | `/api/saved/pins` 🔒 | Your pinned articles, last added first. Paged like `/api/articles` |
 | GET | `/api/saved/readlater` 🔒 | Your Read Later list, same format |
 | PUT | `/api/saved/:articleId` 🔒 | Put an article on your lists or take it off: `pinned`, `readLater` (true or false) |

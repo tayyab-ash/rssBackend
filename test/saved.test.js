@@ -111,6 +111,28 @@ test("articles can be limited to the last hours", async () => {
   assert.deepEqual(titles(await api().get("/api/articles?hours=48")), ["Story 0", "Story 1"]);
 });
 
+test("article search needs every word, works with paging, and takes symbols literally", async () => {
+  const site = await Site.findOne({ title: "ESPN" });
+  await Article.create(
+    ["Rain stops play (again)", "Rain in spring", "Spring play"].map((title, i) => ({
+      site: site._id,
+      guid: `search${i}`,
+      title,
+      description: i === 2 ? "A day of rain" : "",
+      link: `https://e.com/s${i}`,
+      publishedAt: new Date(Date.now() - (i + 100) * 3600000),
+    }))
+  );
+  const search = (q, extra) => api().get("/api/articles").query({ search: q, ...extra });
+  assert.deepEqual(titles(await search("RAIN play")), ["Rain stops play (again)", "Spring play"]);
+  assert.deepEqual(titles(await search("(again)")), ["Rain stops play (again)"]);
+  assert.deepEqual(titles(await search(".*")), []);
+  const first = await search("rain", { limit: 2 });
+  const second = await search("rain", { limit: 2, cursor: first.body.nextCursor });
+  assert.deepEqual(titles(second), ["Spring play"]);
+  await Article.deleteMany({ site: site._id });
+});
+
 test("site search matches title and description, and takes symbols literally", async () => {
   const search = async (q) =>
     (await api().get("/api/sites").query({ search: q })).body.sites.map((s) => s.title);
