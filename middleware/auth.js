@@ -18,7 +18,7 @@ const requireAuth = async (req, res, next) => {
   }
 
   const user = await User.findById(payload.sub);
-  if (!user) {
+  if (!user || (payload.v || 0) !== user.tokenVersion) {
     return next(unauthorized("Your login has expired. Log in again."));
   }
   req.user = user;

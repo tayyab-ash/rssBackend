@@ -7,6 +7,8 @@ const UserSchema = new Schema(
     lastName: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true },
+    // Goes up when the password changes, which ends every earlier login.
+    tokenVersion: { type: Number, default: 0 },
     role: { type: String, enum: ["user", "admin"], default: "user" },
   },
   { timestamps: true }
@@ -18,6 +20,7 @@ UserSchema.set("toJSON", {
   transform: (doc, ret) => {
     delete ret._id;
     delete ret.passwordHash;
+    delete ret.tokenVersion;
     return ret;
   },
 });

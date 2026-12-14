@@ -6,7 +6,7 @@ const User = require("../models/User");
 const { jwtSecret, jwtExpiresIn } = require("../config");
 const { requireAuth } = require("../middleware/auth");
 const { validate, z } = require("../middleware/validate");
-const { conflict, unauthorized } = require("../lib/httpError");
+const { badRequest, conflict, unauthorized } = require("../lib/httpError");
 
 const router = express.Router();
 
@@ -28,8 +28,13 @@ router.use(
 const email = z.email("Enter a valid email address.").trim().toLowerCase();
 const name = z.string().trim().min(1, "Required.").max(50, "At most 50 characters.");
 
+const newPassword = z
+  .string()
+  .min(8, "At least 8 characters.")
+  .max(72, "At most 72 characters.");
+
 const issueToken = (user) =>
-  jwt.sign({}, jwtSecret, { subject: user.id, expiresIn: jwtExpiresIn, algorithm: "HS256" });
+  jwt.sign({ v: user.tokenVersion }, jwtSecret, { subject: user.id, expiresIn: jwtExpiresIn, algorithm: "HS256" });
 
 const session = (user) => ({ token: issueToken(user), user });
 
@@ -40,10 +45,7 @@ router.post(
       firstName: name,
       lastName: name,
       email,
-      password: z
-        .string()
-        .min(8, "At least 8 characters.")
-        .max(72, "At most 72 characters."),
+      password: newPassword,
     }),
   }),
   async (req, res) => {
@@ -83,5 +85,58 @@ router.post(
 router.get("/me", requireAuth, (req, res) => {
   res.json({ user: req.user });
 });
+
+// A wrong password here is a 400, not a 401: the login itself is still valid.
+const checkCurrentPassword = async (user, password) => {
+  if (!password || !(await bcrypt.compare(password, user.passwordHash))) {
+    throw badRequest("Some fields are missing or not valid.", [
+      { field: "currentPassword", message: "Your current password is not correct." },
+    ]);
+  }
+};
+
+// Changes your name or email. A new email needs the current password.
+router.patch(
+  "/me",
+  requireAuth,
+  validate({
+    body: z.object({
+      firstName: name.optional(),
+      lastName: name.optional(),
+      email: email.optional(),
+      currentPassword: z.string().max(200).optional(),
+    }),
+  }),
+  async (req, res) => {
+    const { currentPassword, ...changes } = req.valid.body;
+    const { user } = req;
+    if (changes.email && changes.email !== user.email) {
+      await checkCurrentPassword(user, currentPassword);
+      if (await User.exists({ email: changes.email })) {
+        throw conflict("An account with this email already exists.");
+      }
+    }
+    user.set(changes);
+    await user.save();
+    res.json({ user });
+  }
+);
+
+// Changes your password and ends every other login. Returns a new token.
+router.post(
+  "/password",
+  requireAuth,
+  validate({
+    body: z.object({ currentPassword: z.string().min(1, "Required.").max(200), newPassword }),
+  }),
+  async (req, res) => {
+    const { user } = req;
+    await checkCurrentPassword(user, req.valid.body.currentPassword);
+    user.passwordHash = await bcrypt.hash(req.valid.body.newPassword, 12);
+    user.tokenVersion += 1;
+    await user.save();
+    res.json(session(user));
+  }
+);
 
 module.exports = router;

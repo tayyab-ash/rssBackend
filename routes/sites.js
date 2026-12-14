@@ -1,8 +1,8 @@
 const express = require("express");
 const Category = require("../models/Category");
 const Site = require("../models/Site");
-const Subscription = require("../models/Subscription");
 const Article = require("../models/Article");
+const deleteSiteData = require("../lib/deleteSiteData");
 const { fetchSite } = require("../lib/feeds/fetch");
 const { feeds } = require("../config");
 const { requireAuth, requireAdmin } = require("../middleware/auth");
@@ -13,13 +13,23 @@ const router = express.Router();
 
 router.get(
   "/",
-  validate({ query: z.object({ category: z.string().trim().toLowerCase().optional() }) }),
+  validate({
+    query: z.object({
+      category: z.string().trim().toLowerCase().optional(),
+      search: z.string().trim().max(100).optional(),
+    }),
+  }),
   async (req, res) => {
     const filter = {};
     if (req.valid.query.category) {
       const category = await Category.findOne({ key: req.valid.query.category });
       if (!category) throw notFound("No such category.");
       filter.category = category._id;
+    }
+    if (req.valid.query.search) {
+      const escaped = req.valid.query.search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const match = new RegExp(escaped, "i");
+      filter.$or = [{ title: match }, { description: match }];
     }
     const sites = await Site.find(filter).sort({ title: 1 });
     res.json({ sites });
@@ -124,10 +134,7 @@ router.delete(
   async (req, res) => {
     const site = await Site.findByIdAndDelete(req.valid.params.id);
     if (!site) throw notFound("No such site.");
-    await Promise.all([
-      Subscription.deleteMany({ site: site._id }),
-      Article.deleteMany({ site: site._id }),
-    ]);
+    await deleteSiteData(site._id);
     res.status(204).end();
   }
 );

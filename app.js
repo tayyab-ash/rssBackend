@@ -31,6 +31,8 @@ const createApp = () => {
   app.use("/api/sites", require("./routes/sites"));
   app.use("/api/folders", require("./routes/folders"));
   app.use("/api/articles", require("./routes/articles"));
+  app.use("/api/saved", require("./routes/saved"));
+  app.use("/api/contact", require("./routes/contact"));
 
   app.use(notFound);
   app.use(errorHandler);

@@ -10,8 +10,7 @@ const connectToMongo = require("../db");
 const Category = require("../models/Category");
 const Site = require("../models/Site");
 const categories = require("../data/categories.json");
-const Subscription = require("../models/Subscription");
-const Article = require("../models/Article");
+const deleteSiteData = require("../lib/deleteSiteData");
 const sites = require("../data/sites.json");
 const retiredSites = require("../data/retired-sites.json");
 
@@ -46,10 +45,7 @@ const applyFeedChanges = async () => {
   for (const { title, feedUrl, previousFeedUrls = [] } of retiredSites) {
     const site = await Site.findOneAndDelete({ feedUrl: { $in: [feedUrl, ...previousFeedUrls] } });
     if (!site) continue;
-    await Promise.all([
-      Subscription.deleteMany({ site: site._id }),
-      Article.deleteMany({ site: site._id }),
-    ]);
+    await deleteSiteData(site._id);
     console.log(`sites: removed ${title}, whose feed no longer works`);
   }
 };

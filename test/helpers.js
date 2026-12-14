@@ -18,6 +18,7 @@ const models = () => [
   require("../models/Folder"),
   require("../models/Subscription"),
   require("../models/Article"),
+  require("../models/SavedArticle"),
 ];
 
 const startDb = async () => {
